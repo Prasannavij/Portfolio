@@ -1,26 +1,34 @@
-import Navbar from "@/components/Navbar";
-import HeroSection from "@/components/HeroSection";
+import { useEffect } from "react";
 import AboutSection from "@/components/AboutSection";
-import SkillsSection from "@/components/SkillsSection";
-import ExperienceSection from "@/components/ExperienceSection";
-import ProjectsSection from "@/components/ProjectsSection";
-import AchievementsSection from "@/components/AchievementsSection";
 import ContactSection from "@/components/ContactSection";
+import ExperienceSection from "@/components/ExperienceSection";
 import Footer from "@/components/Footer";
+import HeroSection from "@/components/HeroSection";
+import Navbar from "@/components/Navbar";
+import ProjectsSection from "@/components/ProjectsSection";
+import SearchSection from "@/components/SearchSection";
+import SkillsSection from "@/components/SkillsSection";
+import { profile } from "@/data/profile";
 
 const Index = () => {
+  useEffect(() => {
+    document.title = `${profile.name} | AI Engineer`;
+  }, []);
+
   return (
-    <div className="min-h-screen">
+    <>
       <Navbar />
-      <HeroSection />
-      <AboutSection />
-      <SkillsSection />
-      <ExperienceSection />
-      <ProjectsSection />
-      <AchievementsSection />
-      <ContactSection />
+      <main>
+        <HeroSection />
+        <ProjectsSection />
+        <SearchSection />
+        <SkillsSection />
+        <ExperienceSection />
+        <AboutSection />
+        <ContactSection />
+      </main>
       <Footer />
-    </div>
+    </>
   );
 };
 

@@ -1,77 +1,76 @@
-import { motion, useInView } from "framer-motion";
-import { useRef } from "react";
-import { Code, Brain, BarChart3, Wrench } from "lucide-react";
+import { ArrowRight, Database, FlaskConical, Hammer, Rocket, Search, Sparkle } from "lucide-react";
+import { Link } from "react-router-dom";
+import { Reveal } from "@/components/Reveal";
+import { process, skills } from "@/data/profile";
 
-const categories = [
-  {
-    icon: Code,
-    title: "Programming",
-    skills: ["Python", "SQL", "C"],
-  },
-  {
-    icon: Brain,
-    title: "AI / ML",
-    skills: ["Computer Vision", "YOLO", "MediaPipe", "Scikit-learn"],
-  },
-  {
-    icon: BarChart3,
-    title: "Data Analytics",
-    skills: ["Power BI", "Tableau"],
-  },
-  {
-    icon: Wrench,
-    title: "Tools",
-    skills: ["Git", "GitHub", "Azure AI"],
-  },
-];
+const icons = [Search, Database, Hammer, FlaskConical, Rocket];
 
-const SkillsSection = () => {
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: "-100px" });
-
-  return (
-    <section id="skills" className="section-padding bg-muted/20">
-      <div className="container mx-auto max-w-5xl" ref={ref}>
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-12"
-        >
-          <h2 className="font-heading text-3xl md:text-4xl font-bold mb-4">
-            Technical <span className="gradient-text">Skills</span>
-          </h2>
-          <div className="w-16 h-1 bg-primary mx-auto rounded-full" />
-        </motion.div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-          {categories.map((cat, i) => (
-            <motion.div
-              key={cat.title}
-              initial={{ opacity: 0, y: 30 }}
-              animate={inView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.5, delay: 0.1 * i }}
-              className="glass-card rounded-2xl p-6 hover:border-primary/30 transition-colors group"
-            >
-              <div className="flex items-center gap-3 mb-5">
-                <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
-                  <cat.icon size={20} className="text-primary" />
-                </div>
-                <h3 className="font-heading font-semibold text-lg">{cat.title}</h3>
-              </div>
-              <div className="flex flex-wrap gap-2">
-                {cat.skills.map((skill) => (
-                  <span key={skill} className="tech-badge">
+const SkillsSection = () => (
+  <section id="skills" aria-labelledby="skills-title" className="border-t border-primary/25">
+    <div className="mx-auto grid max-w-6xl lg:grid-cols-[1.35fr_1fr_0.62fr]">
+      <div className="px-4 py-16 md:px-8 lg:border-r lg:border-primary/25 xl:pl-0">
+        <h2 id="skills-title" className="mb-8 text-2xl font-bold uppercase">
+          Skills
+        </h2>
+        <div className="grid gap-x-8 gap-y-7 sm:grid-cols-2">
+          {skills.map((group, i) => (
+            <Reveal key={group.title} from="left" delay={(i % 2) * 0.1}>
+              <h3 className="mb-3 text-sm font-semibold uppercase text-primary">{group.title}</h3>
+              <ul className="flex flex-wrap gap-2">
+                {group.items.map((skill) => (
+                  <li key={skill} className="tech-badge">
                     {skill}
-                  </span>
+                  </li>
                 ))}
-              </div>
-            </motion.div>
+              </ul>
+            </Reveal>
           ))}
         </div>
       </div>
-    </section>
-  );
-};
+
+      <div className="border-t border-primary/25 px-4 py-16 md:px-8 lg:border-t-0">
+        <h2 className="mb-8 text-2xl font-bold uppercase">How I work</h2>
+        <ol>
+          {process.map(({ title, text }, i) => {
+            const Icon = icons[i];
+            return (
+              <li key={title} className="group/step">
+                <Reveal delay={i * 0.08} className="relative flex gap-4 pb-8 group-last/step:pb-0">
+                  {i < process.length - 1 && (
+                    <span aria-hidden="true" className="absolute left-[3.7rem] top-11 h-[calc(100%-2.75rem)] w-px bg-border" />
+                  )}
+                  <span aria-hidden="true" className="w-6 pt-2 font-display text-lg text-primary">
+                    0{i + 1}
+                  </span>
+                  <span className="icon-ring" aria-hidden="true">
+                    <Icon size={18} />
+                  </span>
+                  <div>
+                    <h3 className="text-sm font-semibold uppercase text-primary">{title}</h3>
+                    <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{text}</p>
+                  </div>
+                </Reveal>
+              </li>
+            );
+          })}
+        </ol>
+      </div>
+
+      <Reveal from="right" className="flex flex-col justify-between gap-10 bg-brand px-6 py-12 text-white lg:py-16">
+        <p className="text-2xl font-semibold leading-snug">Got a problem that AI could solve?</p>
+        <p aria-hidden="true" className="font-script text-6xl leading-none">
+          Prasanna
+        </p>
+        <Link to="/#contact" className="group inline-flex items-center gap-2 font-semibold uppercase leading-snug">
+          <span>
+            <Sparkle size={16} className="mb-3 fill-current" aria-hidden="true" />
+            Let's build it together
+          </span>
+          <ArrowRight size={20} className="shrink-0 self-end transition-transform group-hover:translate-x-1" aria-hidden="true" />
+        </Link>
+      </Reveal>
+    </div>
+  </section>
+);
 
 export default SkillsSection;

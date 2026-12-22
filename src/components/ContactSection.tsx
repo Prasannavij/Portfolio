@@ -1,90 +1,62 @@
-import { motion, useInView } from "framer-motion";
-import { useRef } from "react";
-import { Mail, Phone, Linkedin, Github, ArrowDown } from "lucide-react";
+import { FileText, Github, Linkedin, Mail, MapPin, Phone, Sparkle } from "lucide-react";
+import { Reveal } from "@/components/Reveal";
+import Terminal from "@/components/Terminal";
+import { profile } from "@/data/profile";
 
-const ContactSection = () => {
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: "-100px" });
+const contacts = [
+  { icon: Mail, label: profile.email, href: `mailto:${profile.email}`, newTab: true },
+  { icon: Phone, label: profile.phone, href: `tel:${profile.phone.replace(/\s/g, "")}` },
+  { icon: Linkedin, label: "LinkedIn", href: profile.linkedin, newTab: true },
+  { icon: Github, label: "GitHub", href: profile.github, newTab: true },
+  { icon: MapPin, label: profile.location },
+];
 
-  return (
-    <section id="contact" className="section-padding bg-muted/20">
-      <div className="container mx-auto max-w-3xl" ref={ref}>
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-12"
-        >
-          <h2 className="font-heading text-3xl md:text-4xl font-bold mb-4">
-            Get In <span className="gradient-text">Touch</span>
-          </h2>
-          <div className="w-16 h-1 bg-primary mx-auto rounded-full" />
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, delay: 0.2 }}
-          className="glass-card rounded-2xl p-8 md:p-12"
-        >
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-8">
-            <a
-              href="mailto:prasannavijayakumar08@gmail.com"
-              className="flex flex-col sm:flex-row items-start sm:items-center gap-3 sm:gap-4 p-4 rounded-xl bg-muted/50 border border-border hover:border-primary/30 transition-colors"
-            >
-              <Mail size={20} className="text-primary flex-shrink-0" />
-              <div className="min-w-0">
-                <p className="text-xs sm:text-sm text-muted-foreground">Email</p>
-                <p className="text-sm sm:text-base font-medium break-words">
-                  prasannavijayakumar08@gmail.com
-                </p>
-              </div>
-            </a>
-            <a
-              href="tel:+919092425003"
-              className="flex flex-col sm:flex-row items-start sm:items-center gap-3 sm:gap-4 p-4 rounded-xl bg-muted/50 border border-border hover:border-primary/30 transition-colors"
-            >
-              <Phone size={20} className="text-primary flex-shrink-0" />
-              <div className="min-w-0">
-                <p className="text-xs text-muted-foreground">Phone</p>
-                <p className="text-sm font-medium">+91 9092425003</p>
-              </div>
-            </a>
-          </div>
-
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 mb-4">
-            <a
-              href="https://drive.google.com/file/d/16dGZ1ydh2HHi2xt8uBKbV8tKFG4z7IRl/view?usp=drivesdk"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-primary/10 border border-primary/20 text-primary hover:bg-primary/20 transition-colors text-sm font-medium"
-            >
-              <ArrowDown size={18} />
-              Download Resume
-            </a>
-            <a
-              href="https://www.linkedin.com/in/PrasannaV08/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-primary/10 border border-primary/20 text-primary hover:bg-primary/20 transition-colors text-sm font-medium"
-            >
-              <Linkedin size={18} />
-              LinkedIn
-            </a>
-            <a
-              href="https://github.com/Prasannavij"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-primary/10 border border-primary/20 text-primary hover:bg-primary/20 transition-colors text-sm font-medium"
-            >
-              <Github size={18} />
-              GitHub
-            </a>
-          </div>
-        </motion.div>
-      </div>
-    </section>
-  );
-};
+const ContactSection = () => (
+  <section id="contact" aria-labelledby="contact-title" className="section-padding border-t border-primary/25">
+    <div className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)] gap-12 lg:grid-cols-[1fr_1.05fr_1.35fr] lg:gap-10">
+      <Reveal from="left">
+        <h2 id="contact-title" className="text-3xl font-bold uppercase leading-tight md:text-4xl">
+          Let's work together <Sparkle size={22} className="inline fill-primary text-primary" aria-hidden="true" />
+        </h2>
+        <p className="mt-5 text-muted-foreground">Working on LLMs, RAG, agents, automation or computer vision? Email is the best way to reach me.</p>
+        <a href={profile.resume} target="_blank" rel="noopener noreferrer" className="btn-primary mt-7">
+          <FileText size={16} /> View resume
+        </a>
+      </Reveal>
+      <Reveal>
+        <ul className="divide-y divide-primary/25">
+          {contacts.map(({ icon: Icon, label, href, newTab }) => {
+            const content = (
+              <>
+                <span className="icon-ring" aria-hidden="true">
+                  <Icon size={18} />
+                </span>
+                <span className="min-w-0 break-words text-[15px]">{label}</span>
+              </>
+            );
+            return (
+              <li key={label} className="py-3 first:pt-0">
+                {href ? (
+                  <a
+                    href={href}
+                    {...(newTab && { target: "_blank", rel: "noopener noreferrer" })}
+                    className="flex items-center gap-4 transition-colors hover:text-primary"
+                  >
+                    {content}
+                  </a>
+                ) : (
+                  <div className="flex items-center gap-4">{content}</div>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+      </Reveal>
+      <Reveal from="right" className="min-w-0">
+        <Terminal />
+      </Reveal>
+    </div>
+  </section>
+);
 
 export default ContactSection;

@@ -1,22 +1,10 @@
-import { Github, Linkedin, Mail } from "lucide-react";
+import { profile } from "@/data/profile";
 
 const Footer = () => (
-  <footer className="py-8 border-t border-border">
-    <div className="container mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
-      <p className="text-sm text-muted-foreground">
-        © {new Date().getFullYear()} Prasanna Vijayakumar. All rights reserved.
-      </p>
-      <div className="flex items-center gap-4">
-        <a href="mailto:prasannavijayakumar08@gmail.com" className="text-muted-foreground hover:text-primary transition-colors">
-          <Mail size={18} />
-        </a>
-        <a href="https://github.com" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary transition-colors">
-          <Github size={18} />
-        </a>
-        <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary transition-colors">
-          <Linkedin size={18} />
-        </a>
-      </div>
+  <footer className="border-t border-border px-4 py-8 md:px-8">
+    <div className="mx-auto flex max-w-6xl flex-col justify-between gap-2 text-sm text-muted-foreground sm:flex-row">
+      <p>© {new Date().getFullYear()} {profile.name}</p>
+      <p>{profile.location}</p>
     </div>
   </footer>
 );

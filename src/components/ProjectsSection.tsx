@@ -1,121 +1,115 @@
-import { motion, useInView } from "framer-motion";
-import { useRef } from "react";
-import { ExternalLink, Activity, Database, Github } from "lucide-react";
+import { ArrowRight, ExternalLink } from "lucide-react";
+import { Link } from "react-router-dom";
+import Pipeline from "@/components/Pipeline";
+import { Reveal } from "@/components/Reveal";
+import Section from "@/components/Section";
+import { profile } from "@/data/profile";
+import { projects, type Project } from "@/data/projects";
 
-const projects = [
-  {
-    icon: Github,
-    title: "GitHub Repository",
-    description:
-      "Source code and live updates for my AI portfolio are available on GitHub.",
-    tech: ["React", "TypeScript", "AI", "Full Stack"],
-    stat: "Code Repo",
-    link: "https://github.com/Prasannavij",
-  },
-  {
-    icon: ExternalLink,
-    title: "ZlendorRealty Web AI Suite",
-    description:
-      "End-to-end AI pipeline implementation for ZlendorRealty with LLM/vision features. Live app: https://app.zlendorealty.com/signin.",
-    tech: ["React", "FastAPI", "YOLO", "Azure AI", "LLM"],
-    stat: "Production Ready",
-    link: "https://app.zlendorealty.com/signin",
-  },
-  {
-    icon: ExternalLink,
-    title: "iDocx Document Intelligence",
-    description:
-      "iDocx platform integration for automated doc parsing and AI insights. Live URL: http://188.208.141.17:4460/.",
-    tech: ["Python", "OCR", "NLP", "API"],
-    stat: "Demo Live",
-    link: "http://188.208.141.17:4460/",
-  },
-  {
-    icon: Activity,
-    title: "Exercise & Physiotherapy Monitoring System",
-    description:
-      "Real-time exercise monitoring achieving 95% accuracy using ML and MediaPipe pose estimation. Integrated RapidAPI and Gemini for enhanced functionality.",
-    tech: ["Python", "MediaPipe", "ML", "RapidAPI", "Gemini"],
-    stat: "95% Accuracy",
-  },
-  {
-    icon: Database,
-    title: "Housing Data Cleaning (SQL)",
-    description:
-      "Comprehensive data cleaning pipeline processing 50,000+ housing records. Reduced processing time by 40% through optimized SQL queries.",
-    tech: ["SQL", "Data Cleaning", "ETL"],
-    stat: "50K+ Records",
-  },
-];
+const ProjectLinks = ({ project }: { project: Project }) => (
+  <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium">
+    {project.details && (
+      <Link
+        to={`/projects/${project.slug}`}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={project.details.steps ? `How ${project.title} works` : `More about ${project.title}`}
+        className="inline-flex items-center gap-1.5 text-primary hover:underline"
+      >
+        {project.details.steps ? "How it works" : "Learn more"} <ArrowRight size={15} />
+      </Link>
+    )}
+    {project.links.map((link) => (
+      <a
+        key={link.href}
+        href={link.href}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`${project.title}: ${link.label}`}
+        className="inline-flex items-center gap-1.5 text-muted-foreground hover:text-foreground hover:underline"
+      >
+        {link.label} <ExternalLink size={14} />
+      </a>
+    ))}
+    {project.note && <span className="font-normal text-muted-foreground">{project.note}</span>}
+  </div>
+);
 
-const ProjectsSection = () => {
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: "-100px" });
-
-  return (
-    <section id="projects" className="section-padding bg-muted/20">
-      <div className="container mx-auto max-w-5xl" ref={ref}>
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-12"
-        >
-          <h2 className="font-heading text-3xl md:text-4xl font-bold mb-4">
-            Featured <span className="gradient-text">Projects</span>
-          </h2>
-          <div className="w-16 h-1 bg-primary mx-auto rounded-full" />
-        </motion.div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {projects.map((project, i) => (
-            <motion.div
-              key={i}
-              initial={{ opacity: 0, y: 30 }}
-              animate={inView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.5, delay: 0.15 * i }}
-              className="glass-card rounded-2xl p-6 flex flex-col hover:border-primary/30 transition-all group hover:-translate-y-2 hover:scale-[1.02] hover:shadow-2xl duration-300"
-            >
-              <div className="flex items-center justify-between mb-4">
-                <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
-                  <project.icon size={22} className="text-primary" />
-                </div>
-                <span className="text-xs font-semibold text-primary bg-primary/10 px-3 py-1 rounded-full">
-                  {project.stat}
-                </span>
-              </div>
-
-              <h3 className="font-heading font-semibold text-base mb-3 leading-snug">
-                {project.title}
-              </h3>
-
-              <p className="text-muted-foreground text-sm leading-relaxed mb-5 flex-1">
-                {project.description}
-              </p>
-
-              <div className="flex flex-wrap gap-1.5 mb-5">
-                {project.tech.map((t) => (
-                  <span key={t} className="tech-badge text-[11px]">
-                    {t}
-                  </span>
-                ))}
-              </div>
-
-              <a
-                href={project.link ?? "#"}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-sm text-primary hover:underline"
-              >
-                <ExternalLink size={14} />
-                Visit
-              </a>
-            </motion.div>
-          ))}
+const FeaturedCard = ({ project, number }: { project: Project; number: number }) => (
+  <article className="card flex h-full flex-col">
+    <div className="flex flex-1 flex-col p-6">
+      <div className="flex items-center gap-5">
+        <span aria-hidden="true" className="font-display text-5xl text-primary">
+          0{number}
+        </span>
+        <div>
+          <h3 className="text-xl font-bold uppercase">{project.title}</h3>
+          <p className="text-sm text-muted-foreground">{project.kind}</p>
         </div>
       </div>
-    </section>
-  );
-};
+      <p className="mt-3 leading-relaxed text-muted-foreground">{project.tagline}</p>
+      {project.details?.steps && (
+        <div className="mt-5">
+          <Pipeline steps={project.details.steps} compact />
+        </div>
+      )}
+      {project.details?.features && (
+        <ul aria-label="What it can do" className="mt-5 grid list-disc gap-x-8 gap-y-1.5 pl-5 text-sm marker:text-primary sm:grid-cols-2">
+          {project.details.features.map((feature) => (
+            <li key={feature}>{feature}</li>
+          ))}
+        </ul>
+      )}
+      <ul className="mb-6 mt-5 flex flex-wrap gap-2" aria-label="Technologies">
+        {project.tech.map((t) => (
+          <li key={t} className="tech-badge">
+            {t}
+          </li>
+        ))}
+      </ul>
+      <div className="mt-auto">
+        <ProjectLinks project={project} />
+      </div>
+    </div>
+  </article>
+);
+
+/** How many smaller projects to list. The rest are on GitHub and in "Search my work". */
+const MORE_PROJECTS = 3;
+
+const ProjectsSection = () => (
+  <Section id="projects" title="Selected projects" intro="AI systems I've built at work and on my own, from agents to computer vision.">
+    <div className="grid gap-6 lg:grid-cols-2">
+      {projects
+        .filter((p) => p.featured)
+        .map((project, i) => (
+          <Reveal key={project.slug} from={i % 2 ? "right" : "left"}>
+            <FeaturedCard project={project} number={i + 1} />
+          </Reveal>
+        ))}
+    </div>
+    <h3 className="mb-2 mt-14 text-xl font-bold uppercase">More projects</h3>
+    <ul className="divide-y divide-border">
+      {projects
+        .filter((p) => !p.featured)
+        .slice(0, MORE_PROJECTS)
+        .map((project) => (
+          <li key={project.slug}>
+            <Reveal from="left" className="grid gap-2 py-5 md:grid-cols-[1fr_2fr_8rem] md:items-baseline md:gap-8">
+              <div>
+                <p className="font-medium">{project.title}</p>
+                <p className="text-sm text-muted-foreground">{project.kind}</p>
+              </div>
+              <p className="text-muted-foreground">{project.tagline}</p>
+              <ProjectLinks project={project} />
+            </Reveal>
+          </li>
+        ))}
+    </ul>
+    <a href={`${profile.github}?tab=repositories`} target="_blank" rel="noopener noreferrer" className="btn-outline mt-6">
+      See all on GitHub <ArrowRight size={16} aria-hidden="true" />
+    </a>
+  </Section>
+);
 
 export default ProjectsSection;
