@@ -1,4 +1,4 @@
-import { FileText, Github, Linkedin, Mail, MapPin, Phone, Sparkle } from "lucide-react";
+import { FileText, Github, Globe, Linkedin, Mail, MapPin, Phone, Sparkle } from "lucide-react";
 import { Reveal } from "@/components/Reveal";
 import Terminal from "@/components/Terminal";
 import { profile } from "@/data/profile";
@@ -8,6 +8,7 @@ const contacts = [
   { icon: Phone, label: profile.phone, href: `tel:${profile.phone.replace(/\s/g, "")}` },
   { icon: Linkedin, label: "LinkedIn", href: profile.linkedin, newTab: true },
   { icon: Github, label: "GitHub", href: profile.github, newTab: true },
+  { icon: Globe, label: "Portfolio", href: profile.website, newTab: true },
   { icon: MapPin, label: profile.location },
 ];
 

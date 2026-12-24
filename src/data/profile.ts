@@ -10,6 +10,7 @@ export const profile = {
   email: "prasannavijayakumar08@gmail.com",
   phone: "+91 9092425003",
   github: "https://github.com/Prasannavij",
+  website: "https://prasanna-ai-portfolio.firebaseapp.com/",
   linkedin: "https://www.linkedin.com/in/PrasannaV08/",
   resume: "/resume",
   resumeFile: `${GITHUB_FILES}/Resume/Prasanna_vijayakumar.pdf`,
